@@ -38,7 +38,7 @@ jobs:
           # will also retire in Fall 2027. Modern Mac users have arm64; Intel
           # Mac users can build from source via scripts/build-binary.sh.
           - os: Linux
-            runner: [self-hosted, svr1]
+            runner: ubuntu-latest
             artifact: skillforge-linux-x86_64
             pyinstaller_arch: ""
           - os: Windows
@@ -134,7 +134,7 @@ jobs:
   release:
     name: Publish release
     needs: build-binary
-    runs-on: [self-hosted, svr1]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     if: startsWith(github.ref, 'refs/tags/v')
 
